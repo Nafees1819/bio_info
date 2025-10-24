@@ -34,7 +34,7 @@ export default function CancerScreen() {
 
     try {
       // Search for the gene first
-      const response = await fetch(`${API_URL}/api/search/gene`, {
+      const response = await fetch(`${API_URL}/search/gene`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
