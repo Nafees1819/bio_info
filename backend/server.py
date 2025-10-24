@@ -127,15 +127,17 @@ async def search_uniprot_protein(query: str):
                 for entry in data["results"]:
                     protein_name = entry.get("proteinDescription", {}).get("recommendedName", {}).get("fullName", {}).get("value", "N/A")
                     organism = entry.get("organism", {}).get("scientificName", "N/A")
+                    accession = entry.get("primaryAccession", "N/A")
                     
                     results.append({
-                        "id": entry.get("primaryAccession", "N/A"),
+                        "id": accession,
                         "name": protein_name,
                         "gene_names": ", ".join([g.get("geneName", {}).get("value", "") for g in entry.get("genes", [])]),
                         "organism": organism,
                         "function": entry.get("comments", [{}])[0].get("texts", [{}])[0].get("value", "No function data") if entry.get("comments") else "No function data",
                         "length": entry.get("sequence", {}).get("length", "N/A"),
-                        "source": "UniProt"
+                        "source": "UniProt",
+                        "url": f"https://www.uniprot.org/uniprotkb/{accession}/entry"
                     })
             
             return results
