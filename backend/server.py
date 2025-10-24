@@ -37,6 +37,7 @@ NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 UNIPROT_BASE = "https://rest.uniprot.org"
 PDB_BASE = "https://data.rcsb.org/rest/v1"
 KEGG_BASE = "https://rest.kegg.jp"
+CBIOPORTAL_BASE = "https://www.cbioportal.org/api"
 
 # Models
 class GeneSearch(BaseModel):
