@@ -146,7 +146,7 @@ export default function DiseasesScreen() {
                   ) : (
                     <>
                       <Ionicons name="sparkles" size={16} color="#fff" />
-                      <Text style={styles.aiButtonText}>AI Analysis</Text>
+                      <Text style={styles.aiButtonText}>Deeper Analysis</Text>
                     </>
                   )}
                 </TouchableOpacity>
