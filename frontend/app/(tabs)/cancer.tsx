@@ -558,6 +558,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
   },
+  linkIcon: {
+    marginLeft: 'auto',
+  },
   cancerType: {
     fontSize: 15,
     fontWeight: '600',
