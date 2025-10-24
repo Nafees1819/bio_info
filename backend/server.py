@@ -342,36 +342,36 @@ async def get_tcga_expression_data(gene_symbol: str):
             # In production, this would query cBioPortal API
             gene_expression_db = {
                 "BRCA1": [
-                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "overexpressed", "level": "High", "significance": "Mutations common"},
-                    {"cancer": "Ovarian Cancer", "abbr": "OV", "expression": "overexpressed", "level": "High", "significance": "Frequent mutations"},
-                    {"cancer": "Prostate Cancer", "abbr": "PRAD", "expression": "normal", "level": "Normal", "significance": "Less affected"},
+                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "overexpressed", "level": "High", "significance": "Mutations common", "url": "https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Ovarian Cancer", "abbr": "OV", "expression": "overexpressed", "level": "High", "significance": "Frequent mutations", "url": "https://www.cbioportal.org/study/summary?id=ov_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Prostate Cancer", "abbr": "PRAD", "expression": "normal", "level": "Normal", "significance": "Less affected", "url": "https://www.cbioportal.org/study/summary?id=prad_tcga_pan_can_atlas_2018"},
                 ],
                 "TP53": [
-                    {"cancer": "Lung Adenocarcinoma", "abbr": "LUAD", "expression": "underexpressed", "level": "Low", "significance": "Tumor suppressor loss"},
-                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "underexpressed", "level": "Low", "significance": "Frequent mutations"},
-                    {"cancer": "Ovarian Cancer", "abbr": "OV", "expression": "underexpressed", "level": "Low", "significance": "Loss of function"},
-                    {"cancer": "Glioblastoma", "abbr": "GBM", "expression": "underexpressed", "level": "Low", "significance": "Mutations prevalent"},
-                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "underexpressed", "level": "Low", "significance": "Common alterations"},
+                    {"cancer": "Lung Adenocarcinoma", "abbr": "LUAD", "expression": "underexpressed", "level": "Low", "significance": "Tumor suppressor loss", "url": "https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "underexpressed", "level": "Low", "significance": "Frequent mutations", "url": "https://www.cbioportal.org/study/summary?id=coadread_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Ovarian Cancer", "abbr": "OV", "expression": "underexpressed", "level": "Low", "significance": "Loss of function", "url": "https://www.cbioportal.org/study/summary?id=ov_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Glioblastoma", "abbr": "GBM", "expression": "underexpressed", "level": "Low", "significance": "Mutations prevalent", "url": "https://www.cbioportal.org/study/summary?id=gbm_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "underexpressed", "level": "Low", "significance": "Common alterations", "url": "https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018"},
                 ],
                 "EGFR": [
-                    {"cancer": "Lung Adenocarcinoma", "abbr": "LUAD", "expression": "overexpressed", "level": "High", "significance": "Driver mutations"},
-                    {"cancer": "Glioblastoma", "abbr": "GBM", "expression": "overexpressed", "level": "Very High", "significance": "Amplification common"},
-                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "overexpressed", "level": "Moderate", "significance": "Therapeutic target"},
+                    {"cancer": "Lung Adenocarcinoma", "abbr": "LUAD", "expression": "overexpressed", "level": "High", "significance": "Driver mutations", "url": "https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Glioblastoma", "abbr": "GBM", "expression": "overexpressed", "level": "Very High", "significance": "Amplification common", "url": "https://www.cbioportal.org/study/summary?id=gbm_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "overexpressed", "level": "Moderate", "significance": "Therapeutic target", "url": "https://www.cbioportal.org/study/summary?id=coadread_tcga_pan_can_atlas_2018"},
                 ],
                 "KRAS": [
-                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "overexpressed", "level": "High", "significance": "Activating mutations"},
-                    {"cancer": "Lung Adenocarcinoma", "abbr": "LUAD", "expression": "overexpressed", "level": "High", "significance": "Driver oncogene"},
-                    {"cancer": "Pancreatic Cancer", "abbr": "PAAD", "expression": "overexpressed", "level": "Very High", "significance": "Nearly universal"},
+                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "overexpressed", "level": "High", "significance": "Activating mutations", "url": "https://www.cbioportal.org/study/summary?id=coadread_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Lung Adenocarcinoma", "abbr": "LUAD", "expression": "overexpressed", "level": "High", "significance": "Driver oncogene", "url": "https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Pancreatic Cancer", "abbr": "PAAD", "expression": "overexpressed", "level": "Very High", "significance": "Nearly universal", "url": "https://www.cbioportal.org/study/summary?id=paad_tcga_pan_can_atlas_2018"},
                 ],
                 "MYC": [
-                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "overexpressed", "level": "High", "significance": "Amplification"},
-                    {"cancer": "Lung Cancer", "abbr": "LUAD", "expression": "overexpressed", "level": "High", "significance": "Oncogene"},
-                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "overexpressed", "level": "Moderate", "significance": "Growth driver"},
+                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "overexpressed", "level": "High", "significance": "Amplification", "url": "https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Lung Cancer", "abbr": "LUAD", "expression": "overexpressed", "level": "High", "significance": "Oncogene", "url": "https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Colorectal Cancer", "abbr": "COADREAD", "expression": "overexpressed", "level": "Moderate", "significance": "Growth driver", "url": "https://www.cbioportal.org/study/summary?id=coadread_tcga_pan_can_atlas_2018"},
                 ],
                 "PTEN": [
-                    {"cancer": "Prostate Cancer", "abbr": "PRAD", "expression": "underexpressed", "level": "Low", "significance": "Tumor suppressor loss"},
-                    {"cancer": "Glioblastoma", "abbr": "GBM", "expression": "underexpressed", "level": "Low", "significance": "Deletions common"},
-                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "underexpressed", "level": "Low", "significance": "Loss of function"},
+                    {"cancer": "Prostate Cancer", "abbr": "PRAD", "expression": "underexpressed", "level": "Low", "significance": "Tumor suppressor loss", "url": "https://www.cbioportal.org/study/summary?id=prad_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Glioblastoma", "abbr": "GBM", "expression": "underexpressed", "level": "Low", "significance": "Deletions common", "url": "https://www.cbioportal.org/study/summary?id=gbm_tcga_pan_can_atlas_2018"},
+                    {"cancer": "Breast Cancer", "abbr": "BRCA", "expression": "underexpressed", "level": "Low", "significance": "Loss of function", "url": "https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018"},
                 ],
             }
             
