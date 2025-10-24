@@ -34,7 +34,7 @@ export default function DiseasesScreen() {
 
     try {
       const response = await fetch(
-        `${API_URL}/api/gene/${encodeURIComponent(geneName)}/diseases`
+        `${API_URL}/gene/${encodeURIComponent(geneName)}/diseases`
       );
       const data = await response.json();
       setDiseases(data.diseases || []);
