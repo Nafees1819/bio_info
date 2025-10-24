@@ -236,10 +236,23 @@ export default function CancerScreen() {
                         const isUnavailable = item.expression === 'data_unavailable';
 
                         return (
-                          <View key={index} style={styles.tcgaCard}>
+                          <TouchableOpacity
+                            key={index}
+                            style={styles.tcgaCard}
+                            onPress={() => item.url && openTCGAUrl(item.url)}
+                            activeOpacity={item.url ? 0.7 : 1}
+                          >
                             <View style={styles.tcgaCardHeader}>
                               <Text style={styles.cancerType}>{item.cancer}</Text>
                               <Text style={styles.cancerAbbr}>({item.abbr})</Text>
+                              {item.url && (
+                                <Ionicons
+                                  name="open-outline"
+                                  size={16}
+                                  color="#D53F8C"
+                                  style={styles.linkIcon}
+                                />
+                              )}
                             </View>
 
                             {!isUnavailable ? (
@@ -288,13 +301,19 @@ export default function CancerScreen() {
                                 <Text style={styles.significance}>
                                   {item.significance}
                                 </Text>
+
+                                {item.url && (
+                                  <Text style={styles.tapToViewTCGA}>
+                                    Tap to view in cBioPortal
+                                  </Text>
+                                )}
                               </>
                             ) : (
                               <Text style={styles.unavailableText}>
                                 {item.significance}
                               </Text>
                             )}
-                          </View>
+                          </TouchableOpacity>
                         );
                       })}
                     </View>
