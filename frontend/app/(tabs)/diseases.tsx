@@ -164,16 +164,27 @@ export default function DiseasesScreen() {
 
               <View style={styles.diseasesList}>
                 {diseases.map((disease, index) => (
-                  <View key={index} style={styles.diseaseCard}>
+                  <TouchableOpacity
+                    key={index}
+                    style={styles.diseaseCard}
+                    onPress={() => disease.url && openURL(disease.url)}
+                    activeOpacity={disease.url ? 0.7 : 1}
+                  >
                     <View style={styles.diseaseHeader}>
                       <Ionicons name="medical" size={20} color="#E53E3E" />
                       <Text style={styles.diseaseId}>{disease.id}</Text>
+                      {disease.url && (
+                        <Ionicons name="open-outline" size={16} color="#4C51BF" style={styles.linkIconDisease} />
+                      )}
                     </View>
                     <Text style={styles.diseaseName}>{disease.name}</Text>
                     <View style={styles.sourceTag}>
                       <Text style={styles.sourceTagText}>{disease.source}</Text>
                     </View>
-                  </View>
+                    {disease.url && (
+                      <Text style={styles.tapToViewText}>Tap to view details</Text>
+                    )}
+                  </TouchableOpacity>
                 ))}
               </View>
             </>
