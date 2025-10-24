@@ -35,7 +35,7 @@ export default function FavoritesScreen() {
   };
 
   useFocusEffect(
-    useCallback(() => {
+    React.useCallback(() => {
       setLoading(true);
       fetchFavorites();
     }, [])
