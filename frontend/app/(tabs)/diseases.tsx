@@ -78,6 +78,21 @@ export default function DiseasesScreen() {
     }
   };
 
+  const openURL = async (url: string) => {
+    if (url) {
+      try {
+        const supported = await Linking.canOpenURL(url);
+        if (supported) {
+          await Linking.openURL(url);
+        } else {
+          Alert.alert('Error', 'Cannot open this URL');
+        }
+      } catch (error) {
+        Alert.alert('Error', 'Failed to open URL');
+      }
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <ScrollView style={styles.scrollView}>
