@@ -216,29 +216,29 @@ async def get_gene_diseases(gene_name: str):
                 # Common disease-related genes
                 disease_contexts = {
                     "BRCA1": [
-                        {"id": "OMIM:604370", "name": "Breast-Ovarian Cancer, Familial, Susceptibility to, 1", "source": "Clinical Knowledge"},
-                        {"id": "OMIM:113705", "name": "Breast Cancer, Early-Onset", "source": "Clinical Knowledge"},
-                        {"id": "Disease", "name": "Hereditary Breast and Ovarian Cancer Syndrome", "source": "Clinical Knowledge"}
+                        {"id": "OMIM:604370", "name": "Breast-Ovarian Cancer, Familial, Susceptibility to, 1", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/604370"},
+                        {"id": "OMIM:113705", "name": "Breast Cancer, Early-Onset", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/113705"},
+                        {"id": "Disease", "name": "Hereditary Breast and Ovarian Cancer Syndrome", "source": "Clinical Knowledge", "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet"}
                     ],
                     "BRCA2": [
-                        {"id": "OMIM:612555", "name": "Breast-Ovarian Cancer, Familial, Susceptibility to, 2", "source": "Clinical Knowledge"},
-                        {"id": "Disease", "name": "Hereditary Breast and Ovarian Cancer", "source": "Clinical Knowledge"}
+                        {"id": "OMIM:612555", "name": "Breast-Ovarian Cancer, Familial, Susceptibility to, 2", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/612555"},
+                        {"id": "Disease", "name": "Hereditary Breast and Ovarian Cancer", "source": "Clinical Knowledge", "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet"}
                     ],
                     "TP53": [
-                        {"id": "OMIM:151623", "name": "Li-Fraumeni Syndrome", "source": "Clinical Knowledge"},
-                        {"id": "Disease", "name": "Multiple Cancer Types", "source": "Clinical Knowledge"},
-                        {"id": "Disease", "name": "Hereditary Cancer Syndrome", "source": "Clinical Knowledge"}
+                        {"id": "OMIM:151623", "name": "Li-Fraumeni Syndrome", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/151623"},
+                        {"id": "Disease", "name": "Multiple Cancer Types", "source": "Clinical Knowledge", "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics/tp53-fact-sheet"},
+                        {"id": "Disease", "name": "Hereditary Cancer Syndrome", "source": "Clinical Knowledge", "url": "https://www.cancer.gov/about-cancer/causes-prevention/genetics"}
                     ],
                     "APOE": [
-                        {"id": "OMIM:104300", "name": "Alzheimer Disease, Late-Onset, Susceptibility to", "source": "Clinical Knowledge"},
-                        {"id": "Disease", "name": "Cardiovascular Disease", "source": "Clinical Knowledge"}
+                        {"id": "OMIM:104300", "name": "Alzheimer Disease, Late-Onset, Susceptibility to", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/104300"},
+                        {"id": "Disease", "name": "Cardiovascular Disease", "source": "Clinical Knowledge", "url": "https://www.ncbi.nlm.nih.gov/gene/348"}
                     ],
                     "CFTR": [
-                        {"id": "OMIM:219700", "name": "Cystic Fibrosis", "source": "Clinical Knowledge"}
+                        {"id": "OMIM:219700", "name": "Cystic Fibrosis", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/219700"}
                     ],
                     "HBB": [
-                        {"id": "OMIM:603903", "name": "Sickle Cell Anemia", "source": "Clinical Knowledge"},
-                        {"id": "OMIM:613985", "name": "Beta-Thalassemia", "source": "Clinical Knowledge"}
+                        {"id": "OMIM:603903", "name": "Sickle Cell Anemia", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/603903"},
+                        {"id": "OMIM:613985", "name": "Beta-Thalassemia", "source": "Clinical Knowledge", "url": "https://www.omim.org/entry/613985"}
                     ]
                 }
                 
