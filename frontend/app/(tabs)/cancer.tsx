@@ -66,7 +66,7 @@ export default function CancerScreen() {
 
     setAnalyzingAI(true);
     try {
-      const response = await fetch(`${API_URL}/api/ai/analyze`, {
+      const response = await fetch(`${API_URL}/ai/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
