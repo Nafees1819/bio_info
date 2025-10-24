@@ -196,6 +196,96 @@ export default function CancerScreen() {
                 </TouchableOpacity>
               </View>
 
+              {/* TCGA Expression Data */}
+              {tcgaExpression.length > 0 && (
+                <View style={styles.tcgaSection}>
+                  <View style={styles.tcgaHeader}>
+                    <Ionicons name="bar-chart" size={22} color="#D53F8C" />
+                    <Text style={styles.tcgaHeaderText}>
+                      TCGA Expression Analysis
+                    </Text>
+                  </View>
+                  <Text style={styles.tcgaSubheader}>
+                    Expression levels across cancer types (The Cancer Genome Atlas)
+                  </Text>
+
+                  {loadingTcga ? (
+                    <ActivityIndicator size="small" color="#D53F8C" style={styles.tcgaLoader} />
+                  ) : (
+                    <View style={styles.tcgaList}>
+                      {tcgaExpression.map((item, index) => {
+                        const isOverexpressed = item.expression === 'overexpressed';
+                        const isUnderexpressed = item.expression === 'underexpressed';
+                        const isNormal = item.expression === 'normal';
+                        const isUnavailable = item.expression === 'data_unavailable';
+
+                        return (
+                          <View key={index} style={styles.tcgaCard}>
+                            <View style={styles.tcgaCardHeader}>
+                              <Text style={styles.cancerType}>{item.cancer}</Text>
+                              <Text style={styles.cancerAbbr}>({item.abbr})</Text>
+                            </View>
+
+                            {!isUnavailable ? (
+                              <>
+                                <View style={styles.expressionRow}>
+                                  <View
+                                    style={[
+                                      styles.expressionBadge,
+                                      isOverexpressed && styles.expressionOverBadge,
+                                      isUnderexpressed && styles.expressionUnderBadge,
+                                      isNormal && styles.expressionNormalBadge,
+                                    ]}
+                                  >
+                                    <Ionicons
+                                      name={
+                                        isOverexpressed
+                                          ? 'trending-up'
+                                          : isUnderexpressed
+                                          ? 'trending-down'
+                                          : 'remove'
+                                      }
+                                      size={16}
+                                      color={
+                                        isOverexpressed
+                                          ? '#E53E3E'
+                                          : isUnderexpressed
+                                          ? '#3182CE'
+                                          : '#718096'
+                                      }
+                                    />
+                                    <Text
+                                      style={[
+                                        styles.expressionText,
+                                        isOverexpressed && styles.expressionOverText,
+                                        isUnderexpressed && styles.expressionUnderText,
+                                      ]}
+                                    >
+                                      {item.expression.toUpperCase()}
+                                    </Text>
+                                  </View>
+                                  <View style={styles.levelBadge}>
+                                    <Text style={styles.levelText}>{item.level}</Text>
+                                  </View>
+                                </View>
+
+                                <Text style={styles.significance}>
+                                  {item.significance}
+                                </Text>
+                              </>
+                            ) : (
+                              <Text style={styles.unavailableText}>
+                                {item.significance}
+                              </Text>
+                            )}
+                          </View>
+                        );
+                      })}
+                    </View>
+                  )}
+                </View>
+              )}
+
               {cancerAnalysis !== '' && (
                 <View style={styles.analysisCard}>
                   <View style={styles.analysisHeader}>
