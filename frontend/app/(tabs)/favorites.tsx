@@ -23,7 +23,7 @@ export default function FavoritesScreen() {
 
   const fetchFavorites = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/favorites`);
+      const response = await fetch(`${API_URL}/favorites`);
       const data = await response.json();
       setFavorites(data.favorites || []);
     } catch (error) {
