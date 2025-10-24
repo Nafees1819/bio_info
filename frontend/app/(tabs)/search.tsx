@@ -69,11 +69,36 @@ export default function SearchScreen() {
     }
   };
 
+  const openURL = async (url: string) => {
+    if (url) {
+      try {
+        const supported = await Linking.canOpenURL(url);
+        if (supported) {
+          await Linking.openURL(url);
+        } else {
+          Alert.alert('Error', 'Cannot open this URL');
+        }
+      } catch (error) {
+        Alert.alert('Error', 'Failed to open URL');
+      }
+    }
+  };
+
   const renderResultCard = (item: any, source: string) => (
-    <View key={`${source}-${item.id}`} style={styles.resultCard}>
+    <TouchableOpacity
+      key={`${source}-${item.id}`}
+      style={styles.resultCard}
+      onPress={() => item.url && openURL(item.url)}
+      activeOpacity={item.url ? 0.7 : 1}
+    >
       <View style={styles.cardHeader}>
         <View style={styles.cardHeaderLeft}>
-          <Text style={styles.resultTitle}>{item.name || item.description}</Text>
+          <View style={styles.titleRow}>
+            <Text style={styles.resultTitle}>{item.name || item.description}</Text>
+            {item.url && (
+              <Ionicons name="open-outline" size={16} color="#4C51BF" style={styles.linkIcon} />
+            )}
+          </View>
           <Text style={styles.resultSource}>{item.source || source}</Text>
         </View>
         <TouchableOpacity
@@ -117,7 +142,14 @@ export default function SearchScreen() {
           {item.summary || item.function || item.description}
         </Text>
       )}
-    </View>
+      
+      {item.url && (
+        <View style={styles.viewMoreContainer}>
+          <Text style={styles.viewMoreText}>Tap to view in database</Text>
+          <Ionicons name="arrow-forward" size={14} color="#4C51BF" />
+        </View>
+      )}
+    </TouchableOpacity>
   );
 
   return (
