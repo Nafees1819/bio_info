@@ -21,6 +21,8 @@ export default function CancerScreen() {
   const [geneData, setGeneData] = useState<any>(null);
   const [cancerAnalysis, setCancerAnalysis] = useState<string>('');
   const [analyzingAI, setAnalyzingAI] = useState(false);
+  const [tcgaExpression, setTcgaExpression] = useState<any[]>([]);
+  const [loadingTcga, setLoadingTcga] = useState(false);
 
   const searchGene = async () => {
     if (!geneName.trim()) {
