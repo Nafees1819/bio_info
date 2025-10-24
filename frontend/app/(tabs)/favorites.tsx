@@ -57,7 +57,7 @@ export default function FavoritesScreen() {
           style: 'destructive',
           onPress: async () => {
             try {
-              await fetch(`${API_URL}/api/favorites/${id}`, {
+              await fetch(`${API_URL}/favorites/${id}`, {
                 method: 'DELETE',
               });
               setFavorites(favorites.filter((fav) => fav._id !== id));
