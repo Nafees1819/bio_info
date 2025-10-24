@@ -33,6 +33,7 @@ export default function CancerScreen() {
     setLoading(true);
     setGeneData(null);
     setCancerAnalysis('');
+    setTcgaExpression([]);
 
     try {
       // Search for the gene first
@@ -49,6 +50,20 @@ export default function CancerScreen() {
         // Get the first result
         const firstResult = data.ncbi?.[0] || data.kegg?.[0];
         setGeneData(firstResult);
+        
+        // Fetch TCGA expression data
+        setLoadingTcga(true);
+        try {
+          const tcgaResponse = await fetch(
+            `${API_URL}/gene/${encodeURIComponent(geneName)}/tcga-expression`
+          );
+          const tcgaData = await tcgaResponse.json();
+          setTcgaExpression(tcgaData.expression_data || []);
+        } catch (error) {
+          console.error('TCGA fetch error:', error);
+        } finally {
+          setLoadingTcga(false);
+        }
       } else {
         Alert.alert('Not Found', 'Gene not found in databases');
       }
