@@ -348,6 +348,16 @@ const styles = StyleSheet.create({
     color: '#E53E3E',
     fontWeight: '500',
   },
+  linkIconDisease: {
+    marginLeft: 'auto',
+  },
+  tapToViewText: {
+    fontSize: 12,
+    color: '#4C51BF',
+    fontWeight: '500',
+    marginTop: 8,
+    textAlign: 'center',
+  },
   noResults: {
     alignItems: 'center',
     paddingVertical: 48,
