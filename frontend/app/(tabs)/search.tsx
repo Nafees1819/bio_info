@@ -386,6 +386,14 @@ const styles = StyleSheet.create({
   cardHeaderLeft: {
     flex: 1,
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  linkIcon: {
+    marginLeft: 6,
+  },
   resultTitle: {
     fontSize: 16,
     fontWeight: '600',
