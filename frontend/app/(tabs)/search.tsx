@@ -29,7 +29,7 @@ export default function SearchScreen() {
 
     setLoading(true);
     try {
-      const endpoint = searchType === 'gene' ? '/api/search/gene' : '/api/search/protein';
+      const endpoint = searchType === 'gene' ? '/search/gene' : '/search/protein';
       const response = await fetch(`${API_URL}${endpoint}`, {
         method: 'POST',
         headers: {
