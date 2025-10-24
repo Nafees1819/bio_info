@@ -433,4 +433,19 @@ const styles = StyleSheet.create({
     color: '#A0AEC0',
     marginTop: 16,
   },
+  viewMoreContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#E2E8F0',
+  },
+  viewMoreText: {
+    fontSize: 13,
+    color: '#4C51BF',
+    fontWeight: '500',
+    marginRight: 4,
+  },
 });
