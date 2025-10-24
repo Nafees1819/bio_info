@@ -100,7 +100,8 @@ async def search_ncbi_gene(query: str):
                             "organism": gene_info.get("organism", {}).get("scientificname", "N/A"),
                             "chromosome": gene_info.get("chromosome", "N/A"),
                             "summary": gene_info.get("summary", "No summary available"),
-                            "source": "NCBI Gene"
+                            "source": "NCBI Gene",
+                            "url": f"https://www.ncbi.nlm.nih.gov/gene/{gene_id}"
                         })
             
             return results
