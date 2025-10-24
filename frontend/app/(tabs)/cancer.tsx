@@ -629,4 +629,11 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     fontStyle: 'italic',
   },
+  tapToViewTCGA: {
+    fontSize: 12,
+    color: '#D53F8C',
+    fontWeight: '500',
+    marginTop: 8,
+    textAlign: 'center',
+  },
 });
