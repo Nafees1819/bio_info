@@ -160,10 +160,12 @@ async def search_kegg_gene(query: str):
                     if line:
                         parts = line.split("\t")
                         if len(parts) >= 2:
+                            gene_id = parts[0]
                             results.append({
-                                "id": parts[0],
+                                "id": gene_id,
                                 "description": parts[1],
-                                "source": "KEGG"
+                                "source": "KEGG",
+                                "url": f"https://www.genome.jp/entry/{gene_id}"
                             })
             
             return results
