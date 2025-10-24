@@ -468,6 +468,19 @@ async def get_diseases_for_gene(gene_name: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.get("/api/gene/{gene_name}/tcga-expression")
+async def get_tcga_expression(gene_name: str):
+    """Get TCGA gene expression data across cancer types"""
+    try:
+        expression_data = await get_tcga_expression_data(gene_name)
+        return {
+            "gene": gene_name,
+            "expression_data": expression_data,
+            "count": len(expression_data)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @app.post("/api/ai/analyze")
 async def ai_analyze(request: AIAnalysisRequest):
     """Get AI-powered analysis of biological data"""
