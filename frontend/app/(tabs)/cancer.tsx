@@ -480,4 +480,115 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     lineHeight: 16,
   },
+  tcgaSection: {
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#FBB6CE',
+  },
+  tcgaHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  tcgaHeaderText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#D53F8C',
+    marginLeft: 8,
+  },
+  tcgaSubheader: {
+    fontSize: 13,
+    color: '#718096',
+    marginBottom: 16,
+    lineHeight: 18,
+  },
+  tcgaLoader: {
+    marginVertical: 20,
+  },
+  tcgaList: {
+    gap: 12,
+  },
+  tcgaCard: {
+    backgroundColor: '#FFF5F7',
+    borderRadius: 8,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#FED7E2',
+  },
+  tcgaCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  cancerType: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#2D3748',
+  },
+  cancerAbbr: {
+    fontSize: 13,
+    color: '#718096',
+    marginLeft: 6,
+  },
+  expressionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+    gap: 8,
+  },
+  expressionBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 6,
+    gap: 6,
+  },
+  expressionOverBadge: {
+    backgroundColor: '#FED7D7',
+  },
+  expressionUnderBadge: {
+    backgroundColor: '#BEE3F8',
+  },
+  expressionNormalBadge: {
+    backgroundColor: '#E2E8F0',
+  },
+  expressionText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  expressionOverText: {
+    color: '#E53E3E',
+  },
+  expressionUnderText: {
+    color: '#3182CE',
+  },
+  levelBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    backgroundColor: '#F7FAFC',
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  levelText: {
+    fontSize: 12,
+    color: '#4A5568',
+    fontWeight: '500',
+  },
+  significance: {
+    fontSize: 13,
+    color: '#4A5568',
+    lineHeight: 18,
+    fontStyle: 'italic',
+  },
+  unavailableText: {
+    fontSize: 13,
+    color: '#718096',
+    lineHeight: 18,
+    fontStyle: 'italic',
+  },
 });
