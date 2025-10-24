@@ -50,7 +50,7 @@ export default function SearchScreen() {
 
   const addToFavorites = async (item: any, type: string) => {
     try {
-      await fetch(`${API_URL}/api/favorites`, {
+      await fetch(`${API_URL}/favorites`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
