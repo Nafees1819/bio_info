@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import Constants from 'expo-constants';
+
+import { showInterstitialAd } from '@/lib/ads';
 
 const API_URL = Constants.expoConfig?.extra?.backendUrl || 'http://localhost:8001';
 
@@ -57,11 +59,12 @@ export default function FavoritesScreen() {
           style: 'destructive',
           onPress: async () => {
             try {
+              await showInterstitialAd();
               await fetch(`${API_URL}/favorites/${id}`, {
                 method: 'DELETE',
               });
               setFavorites(favorites.filter((fav) => fav._id !== id));
-            } catch (error) {
+            } catch {
               Alert.alert('Error', 'Failed to delete favorite');
             }
           },
