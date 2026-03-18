@@ -14,6 +14,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 
+import { showInterstitialAd } from '@/lib/ads';
+
 const API_URL = Constants.expoConfig?.extra?.backendUrl || 'http://localhost:8001';
 
 export default function CancerScreen() {
@@ -30,6 +32,8 @@ export default function CancerScreen() {
       Alert.alert('Error', 'Please enter a gene name');
       return;
     }
+
+    await showInterstitialAd();
 
     setLoading(true);
     setGeneData(null);
@@ -82,6 +86,8 @@ export default function CancerScreen() {
       return;
     }
 
+    await showInterstitialAd();
+
     setAnalyzingAI(true);
     try {
       const response = await fetch(`${API_URL}/ai/analyze`, {
@@ -113,7 +119,7 @@ export default function CancerScreen() {
         } else {
           Alert.alert('Error', 'Cannot open this URL');
         }
-      } catch (error) {
+      } catch {
         Alert.alert('Error', 'Failed to open URL');
       }
     }

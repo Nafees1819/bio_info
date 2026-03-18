@@ -14,6 +14,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 
+import { showInterstitialAd } from '@/lib/ads';
+
 const API_URL = Constants.expoConfig?.extra?.backendUrl || 'http://localhost:8001';
 
 export default function SearchScreen() {
@@ -27,6 +29,8 @@ export default function SearchScreen() {
       Alert.alert('Error', 'Please enter a search query');
       return;
     }
+
+    await showInterstitialAd();
 
     setLoading(true);
     try {
@@ -64,7 +68,7 @@ export default function SearchScreen() {
         }),
       });
       Alert.alert('Success', 'Added to favorites!');
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Failed to add to favorites');
     }
   };
@@ -78,7 +82,7 @@ export default function SearchScreen() {
         } else {
           Alert.alert('Error', 'Cannot open this URL');
         }
-      } catch (error) {
+      } catch {
         Alert.alert('Error', 'Failed to open URL');
       }
     }
@@ -228,7 +232,7 @@ export default function SearchScreen() {
           {results && (
             <View style={styles.resultsContainer}>
               <Text style={styles.resultsHeader}>
-                Found {results.total_count} results for "{results.query}"
+                Found {results.total_count} results for &quot;{results.query}&quot;
               </Text>
 
               {searchType === 'gene' ? (

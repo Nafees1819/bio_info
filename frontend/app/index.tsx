@@ -3,10 +3,16 @@ import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+
+import { showInterstitialAd } from '@/lib/ads';
 
 export default function IndexScreen() {
   const router = useRouter();
+
+  const handleGetStarted = async () => {
+    await showInterstitialAd();
+    router.push('/(tabs)/search');
+  };
 
   const features = [
     {
@@ -78,7 +84,7 @@ export default function IndexScreen() {
             <Text style={styles.ctaTitle}>Ready to start researching?</Text>
             <TouchableOpacity
               style={styles.ctaButton}
-              onPress={() => router.push('/(tabs)/search')}
+              onPress={handleGetStarted}
             >
               <Text style={styles.ctaButtonText}>Get Started</Text>
               <Ionicons name="arrow-forward" size={20} color="#fff" />
@@ -87,7 +93,7 @@ export default function IndexScreen() {
 
           {/* Info Section */}
           <View style={styles.infoSection}>
-            <Text style={styles.infoTitle}>What's Included?</Text>
+            <Text style={styles.infoTitle}>What&apos;s Included?</Text>
             <View style={styles.infoList}>
               <View style={styles.infoItem}>
                 <Ionicons name="checkmark-circle" size={20} color="#48BB78" />
